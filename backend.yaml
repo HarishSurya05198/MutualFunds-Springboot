@@ -1,0 +1,26 @@
+services:
+  postgres-db:
+    image: postgres
+    ports:
+      - 9000:5432
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=pgadmin
+      - POSTGRES_DB=mutualfunds
+    volumes:
+      - mutual-funds-volume:/var/lib/postgresql
+
+  spring-app:
+    image: mutual-funds-spring:v1
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - 4040:4040
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+
+volumes: 
+  mutual-funds-volume:
+    external: true
+
